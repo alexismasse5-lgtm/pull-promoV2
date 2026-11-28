@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="fr" data-promo="233">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pull de promo prépa · Lycée Baggio</title>
+<meta name="description" content="Réserve ton pull de promo prépa du lycée Baggio : promo 232 ou promo 233, 40 €, tailles XS à XXL, ta classe brodée sur le cœur.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Pull de promo prépa · Lycée Baggio">
+<meta property="og:description" content="Promo 232 ou 233. 40 €. Ta classe brodée sur le cœur.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23000'/><text x='16' y='23' font-size='19' text-anchor='middle' fill='%23d9b56f' font-family='serif'>∂</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Caveat:wght@400;600&family=Manrope:wght@400;500;600;700&family=UnifrakturMaguntia&family=Grenze+Gotisch:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Aller au contenu</a>
+<div id="lvh" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Intro : plongée dans les équations, puis le tampon -->
+<div id="intro">
+  <div class="tunnel" id="tunnel" aria-hidden="true"></div>
+  <div class="stamp" id="stamp" aria-hidden="true">
+    <svg class="stamp-ring" viewBox="0 0 240 240">
+      <defs><path id="ringPath" d="M120 120 m-97 0 a97 97 0 1 1 194 0 a97 97 0 1 1 -194 0"/></defs>
+      <circle cx="120" cy="120" r="113" stroke-width="1.2"/>
+      <circle cx="120" cy="120" r="82" stroke-width=".8"/>
+      <text><textPath href="#ringPath" textLength="606">LYCÉE BAGGIO · PRÉPA · PROMO 233 · PROMO 232 · </textPath></text>
+    </svg>
+    <span class="stamp-word">Prépa</span>
+    <span class="stamp-sub">Baggio</span>
+  </div>
+  <button class="skip-intro" id="skipIntro" type="button">Passer l'intro</button>
+</div>
+
+<!-- Filtre « main levée » partagé par tous les croquis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7"/>
+    <feDisplacementMap in="SourceGraphic" scale="3.2"/>
+  </filter>
+</svg>
+
+<a class="film-tab" href="pub.html" aria-label="Regarder la vidéo du pull de promo">
+  <span class="play"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span>
+  <span class="lbl-v"><span class="long">Regarder la vidéo</span><span class="short">Vidéo</span></span>
+</a>
+<div class="vid-layer" id="vidLayer" role="dialog" aria-modal="true" aria-label="Vidéo du pull de promo">
+  <div class="vid-box">
+    <video id="vidPlayer" playsinline controls preload="none"></video>
+    <button class="vid-close" id="vidClose" type="button" aria-label="Fermer la vidéo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button class="vid-sound" id="vidSound" type="button">Activer le son</button>
+    <div class="vid-end" id="vidEnd">
+      <a href="#promos" id="vidBook">Réserver mon pull</a>
+      <button type="button" id="vidReplay">Revoir la vidéo</button>
+    </div>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <a class="brand" href="#hero">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="#d9b56f" stroke-width="1.2"/><text x="16" y="22.5" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="18" fill="#d9b56f">∂</text></svg>
+    Lycée Baggio · Prépa
+  </a>
+  <nav class="pill" id="pill" aria-label="Sections">
+    <span class="pill-hl" aria-hidden="true"></span>
+    <a href="#hero" data-sec="hero">Le pull</a>
+    <a href="#design" data-sec="design">Le design</a>
+    <a href="#promos" data-sec="promos">Les promos</a>
+    <a href="#reserver" data-sec="reserver">Contact</a>
+  </nav>
+  <button class="top-cta" type="button" data-reserve>Réserver<span class="cta-price">&nbsp;· 40 €</span></button>
+</header>
+
+<main id="main">
+  <!-- HERO : le carrousel 3D des classes -->
+  <section class="hero" id="hero" aria-label="Le pull de promo">
+    <div class="hero-bg" id="heroBg" aria-hidden="true"><div class="bg-layer" data-p="233"></div></div>
+    <div class="big-num" aria-hidden="true"><span>2</span><span>3</span><span class="roll"><span>3</span><span>2</span></span></div>
+
+    <!-- Masse m suspendue à un ressort (animé) -->
+    <svg class="sk w anim" data-sk style="left:3%;top:50%;width:min(9vw,130px)" viewBox="0 0 170 330" aria-hidden="true">
+      <g filter="url(#rough)">
+        <path class="ln" d="M20 12 L140 12"/>
+        <path class="ln2" d="M30 12 L20 2 M50 12 L40 2 M70 12 L60 2 M90 12 L80 2 M110 12 L100 2 M130 12 L120 2"/>
+        <g class="spring"><path class="ln" d="M80 12 L80 30 L60 38 L100 50 L60 62 L100 74 L60 86 L100 98 L60 110 L100 122 L60 134 L100 146 L80 152 L80 164"/></g>
+        <g class="mass"><path class="ln" d="M55 164 L105 164 L105 204 L55 204 Z"/><path class="dash" d="M112 184 L160 184"/></g>
+        <path class="dash" d="M20 184 L48 184"/>
+      </g>
+      <g class="mass"><text x="72" y="192">m</text><text x="146" y="176">x</text></g>
+      <text x="104" y="92">k</text>
+      <text x="0" y="290">m ẍ = − k x</text>
+    </svg>
+    <!-- Pendule à tige rigide (animé) -->
+    <svg class="sk g anim" data-sk style="right:4%;top:56%;width:min(12vw,170px)" viewBox="0 0 240 310" aria-hidden="true">
+      <g filter="url(#rough)">
+        <path class="ln" d="M50 12 L190 12"/>
+        <path class="ln2" d="M60 12 L50 2 M80 12 L70 2 M100 12 L90 2 M120 12 L110 2 M140 12 L130 2 M160 12 L150 2 M180 12 L170 2"/>
+        <path class="dash" d="M120 14 L120 240 M38 196 Q120 262 202 196"/>
+        <g class="swing">
+          <path class="ln" d="M116 16 L116 196 M124 16 L124 196 M116 196 L124 196"/>
+          <path class="ln" d="M120 196 a18 18 0 1 1 0 36 a18 18 0 1 1 0 -36"/>
+          <path class="ln2" d="M120 10 a4 4 0 1 1 0 8 a4 4 0 1 1 0 -8"/>
+          <text x="112" y="220">m</text>
+        </g>
+      </g>
+      <text x="132" y="120">ℓ</text>
+      <text x="6" y="296">tige rigide</text>
+    </svg>
+    <!-- Solénoïde infini -->
+    <svg class="sk" data-sk style="left:-4%;bottom:6%;width:min(30vw,440px)" viewBox="0 0 540 280" aria-hidden="true">
+      <g filter="url(#rough)">
+        <path class="ln" d="M20 140 L520 140"/><path class="ln" d="M508 133 L520 140 L508 147"/>
+        <g id="coil"></g>
+        <path class="ln2" d="M70 118 L460 118 M70 162 L460 162"/>
+        <path class="ln2" d="M262 112 L272 118 L262 124 M262 156 L272 162 L262 168"/>
+        <path class="ln2" d="M460 118 C540 60 540 30 470 20 C330 6 200 6 70 20 C10 30 10 80 70 118"/>
+        <path class="ln" d="M86 222 L70 250 M70 250 L40 250"/><path class="ln2" d="M52 244 L42 250 L52 256"/>
+      </g>
+      <text x="300" y="60">B = μ₀ n I</text><text x="350" y="262">solénoïde infini</text><text x="18" y="236">I</text><text x="512" y="166">z</text>
+    </svg>
+    <!-- Onde -->
+    <svg class="sk b" data-sk style="right:-2%;bottom:12%;width:min(26vw,380px)" viewBox="0 0 520 150" aria-hidden="true">
+      <g filter="url(#rough)">
+        <path class="ln" d="M20 70 C45 10 70 10 95 70 S145 130 170 70 S220 10 245 70 S295 130 320 70 S370 10 395 70 S445 130 470 70 S500 30 510 40"/>
+        <path class="ln2" d="M95 118 L245 118 M95 110 L95 126 M245 110 L245 126"/>
+        <path class="dash" d="M20 70 L510 70"/>
+      </g>
+      <text x="160" y="146">λ</text><text x="300" y="140">A cos(ωt − kx)</text>
+    </svg>
+
+    <div class="anchor" id="aHero" aria-hidden="true"><div class="flat" id="heroFlat"></div></div>
+    <div class="hero-floor" aria-hidden="true"></div>
+    <div class="drag-zone" id="dragZone" aria-hidden="true"></div>
+
+    <div class="hero-title">
+      <p class="eyebrow"><span class="dot"></span>Précommandes ouvertes</p>
+      <h1 class="rise" data-rise>Le pull de promo <em>prépa.</em></h1>
+      <p class="hero-meta"><span><b>40 €</b> le pull</span><span>Tailles <b>XS à XXL</b></span><span>Promo <b>233</b> · <b>232</b></span></p>
+    </div>
+    <div class="hero-side">
+      <div class="counter" aria-hidden="true"><span class="lr in" id="cntCur"><span class="ch">0</span><span class="ch">3</span></span><span class="sep"></span><span class="tot">06</span></div>
+      <p class="cls-label">Ta classe, brodée sur le cœur</p>
+      <p class="cls-name" id="clsName" aria-live="polite"></p>
+      <div class="arrows">
+        <button type="button" id="prevCls" aria-label="Classe précédente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="nextCls" aria-label="Classe suivante"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <div class="promo-toggle" id="promoToggle" role="radiogroup" aria-label="Choisis ta promo">
+        <span class="pt-hl" aria-hidden="true"></span>
+        <button type="button" role="radio" aria-checked="true" data-promo="233">Promo 233</button>
+        <button type="button" role="radio" aria-checked="false" data-promo="232">Promo 232</button>
+      </div>
+      <p class="hint"><svg width="34" height="12" viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 6h32M27 1l6 5-6 5M7 1L1 6l6 5"/></svg>Glisse pour changer de classe</p>
+      <button class="cta" type="button" data-reserve><span class="t-long">Réserver le mien · 40 €</span><span class="t-short">Réserver · 40 €</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </section>
+
+  <!-- LE DESIGN : le pull se retourne à chaque étape -->
+  <section class="design" id="design" aria-label="Le design du pull">
+    <div class="d-back" aria-hidden="true">
+      <div class="d-glow"></div>
+      <!-- Cycle de Carnot -->
+      <svg class="sk g" data-sk style="right:6%;top:8%;width:min(20vw,300px)" viewBox="0 0 360 290">
+        <g filter="url(#rough)">
+          <path class="ln" d="M40 260 L40 20 M32 32 L40 20 L48 32 M40 260 L340 260 M328 252 L340 260 L328 268"/>
+          <path class="ln" d="M90 60 Q140 74 200 100 Q245 140 282 192 Q210 214 150 210 Q112 140 90 60 Z"/>
+          <path class="ln2" d="M140 72 L152 78 L140 84 M248 146 L252 158 L240 152 M210 211 L198 206 L210 202"/>
+          <path class="dash" d="M90 60 L90 260 M282 192 L282 260"/>
+        </g>
+        <text x="18" y="28">P</text><text x="334" y="284">V</text><text x="150" y="160">W &lt; 0</text><text x="200" y="84">T꜀</text><text x="196" y="236">T_f</text>
+      </svg>
+      <!-- Lignes de champ -->
+      <svg class="sk b" data-sk style="left:2%;bottom:6%;width:min(26vw,360px)" viewBox="0 0 380 260">
+        <g filter="url(#rough)">
+          <path class="ln" d="M120 116 a14 14 0 1 1 0 28 a14 14 0 1 1 0 -28 M260 116 a14 14 0 1 1 0 28 a14 14 0 1 1 0 -28"/>
+          <path class="ln2" d="M113 130 L127 130 M120 123 L120 137 M253 130 L267 130"/>
+          <path class="ln" d="M136 130 L244 130 M132 120 C170 80 210 80 248 120 M132 140 C170 180 210 180 248 140 M128 112 C160 30 220 30 252 112 M128 148 C160 230 220 230 252 148"/>
+          <path class="ln2" d="M104 130 L24 130 M110 118 C70 90 40 70 20 64 M110 142 C70 170 40 190 20 196 M276 130 L356 130 M270 118 C310 90 340 70 360 64 M270 142 C310 170 340 190 360 196"/>
+          <path class="ln2" d="M186 124 L196 130 L186 136"/>
+        </g>
+        <text x="130" y="250">lignes de champ</text>
+      </svg>
+      <!-- L'igloo : conduction dans une demi-coquille -->
+      <svg class="sk w" data-sk style="left:4%;top:10%;width:min(24vw,340px)" viewBox="0 0 380 250">
+        <g filter="url(#rough)">
+          <path class="ln" d="M10 200 L370 200"/>
+          <path class="ln2" d="M30 200 L20 212 M60 200 L50 212 M90 200 L80 212 M290 200 L280 212 M320 200 L310 212 M350 200 L340 212"/>
+          <path class="ln" d="M50 200 A140 140 0 0 1 330 200"/><path class="ln" d="M90 200 A100 100 0 0 1 290 200"/>
+          <path class="ln2" d="M70 150 L106 150 M58 120 L120 120 M84 92 L140 108 M126 70 L160 96 M190 60 L190 100 M254 70 L220 96 M296 92 L240 108 M322 120 L260 120 M310 150 L274 150"/>
+          <path class="ln" d="M172 200 L172 176 A18 18 0 0 1 208 176 L208 200"/>
+          <path class="ln" d="M190 98 L190 30 M184 40 L190 30 L196 40 M118 138 L64 96 M70 108 L64 96 L76 98 M262 138 L316 96 M304 98 L316 96 L310 108"/>
+          <path class="dash" d="M190 200 L120 129 M190 200 L76 101"/>
+        </g>
+        <text x="198" y="40">Φ</text><text x="150" y="160">T₁</text><text x="336" y="72">T₂</text><text x="112" y="176">R₁</text><text x="52" y="132">R₂</text>
+        <text x="40" y="240">Φ = 2πλ(T₁ − T₂) / (1/R₁ − 1/R₂)</text>
+      </svg>
+      <!-- Circuit RLC -->
+      <svg class="sk g" data-sk style="right:4%;bottom:5%;width:min(24vw,340px);opacity:.2" viewBox="0 0 420 260">
+        <g filter="url(#rough)">
+          <path class="ln" d="M40 108 L40 40 L120 40 M200 40 L240 40 M320 40 L380 40 L380 125 M380 135 L380 220 L40 220 L40 152"/>
+          <path class="ln" d="M120 40 L130 28 L145 52 L160 28 L175 52 L190 28 L200 40"/>
+          <path class="ln" d="M240 40 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0"/>
+          <path class="ln" d="M356 125 L404 125 M356 135 L404 135"/>
+          <path class="ln" d="M40 108 a22 22 0 1 1 0 44 a22 22 0 1 1 0 -44"/>
+          <path class="ln2" d="M28 130 q6 -10 12 0 t12 0"/><path class="ln2" d="M190 220 L216 220 M208 213 L216 220 L208 227"/>
+        </g>
+        <text x="152" y="22">R</text><text x="270" y="22">L</text><text x="412" y="136">C</text><text x="74" y="136">e(t)</text><text x="196" y="250">i</text>
+      </svg>
+      <div class="storm" id="stormBack"></div>
+      <div class="d-dark"></div>
+    </div>
+    <div class="d-front">
+      <div class="anchor" id="aDesign" aria-hidden="true"><div class="flat flipper" id="designFlat"><div class="faces"><div></div><div></div></div></div></div>
+      <div class="d-steps">
+        <div class="dstep" data-step="0">
+          <span class="dnum">01 · Le devant</span>
+          <h2 class="rise">Ta classe, <em>sur le cœur.</em></h2>
+          <p>Brodée en gothique, en haut à gauche de la poitrine. Elle change avec ta classe :</p>
+          <div class="d-chips" id="dChips" aria-hidden="true"></div>
+        </div>
+        <div class="dstep" data-step="1">
+          <span class="dnum">02 · Le dos</span>
+          <h2 class="rise">Ton surnom, <em>au dos.</em></h2>
+          <p>C'est facultatif. Écris-le : il se brode en direct sur le pull.</p>
+          <div class="nick-try"><label for="demoNick">Essaie ton surnom</label><input id="demoNick" maxlength="20" placeholder="Ex : Le Boss" autocomplete="off" spellcheck="false"></div>
+        </div>
+        <div class="dstep" data-step="2">
+          <span class="dnum">03 · La promo</span>
+          <h2 class="rise">Et ta promo, <em>juste dessous.</em></h2>
+          <p><b>233</b> pour les premières années, <b>232</b> pour les deuxièmes. Pull noir, broderie fil crème, du XS au XXL.</p>
+        </div>
+      </div>
+      <p class="storm-title rise" id="stormTitle" aria-hidden="true">Deux ans. <em>Un pull.</em></p>
+      <div class="storm" id="stormFront" aria-hidden="true"></div>
+      <div class="d-progress" aria-hidden="true"><i></i><i></i><i></i><span id="dLabel">Le devant</span></div>
+    </div>
+  </section>
+
+  <!-- LES PROMOS : le pull atterrit sur sa carte -->
+  <section class="promos" id="promos" aria-label="Choisis ta promo">
+    <!-- Lentille -->
+    <svg class="sk g" data-sk style="left:-3%;top:4%;width:min(30vw,420px)" viewBox="0 0 460 240" aria-hidden="true">
+      <g filter="url(#rough)">
+        <path class="ln" d="M20 120 L440 120"/><path class="ln" d="M230 30 Q258 120 230 210 Q202 120 230 30 Z"/>
+        <path class="ln2" d="M40 70 L230 70 L360 120 L440 151 M40 170 L230 170 L360 120 L440 89"/><path class="ln" d="M360 112 L360 128"/>
+      </g>
+      <text x="352" y="104">F'</text><text x="40" y="226">1/f' = 1/OA' − 1/OA</text>
+    </svg>
+    <!-- Diagramme de Bode -->
+    <svg class="sk w" data-sk style="right:2%;top:5%;width:min(24vw,320px)" viewBox="0 0 360 230" aria-hidden="true">
+      <g filter="url(#rough)">
+        <path class="ln" d="M40 210 L40 20 M34 30 L40 20 L46 30 M40 200 L340 200 M330 194 L340 200 L330 206"/>
+        <path class="ln" d="M40 70 L160 70 Q190 72 205 92 L330 178"/><path class="dash" d="M180 70 L330 168 M180 70 L180 200"/>
+      </g>
+      <text x="10" y="18">G_dB</text><text x="290" y="224">log ω</text><text x="172" y="222">ω₀</text><text x="240" y="118">−20 dB/déc</text>
+    </svg>
+    <div class="promos-head">
+      <p class="eyebrow">Réservation · 40 €</p>
+      <h2 class="rise" data-rise>Choisis ta <em>promo.</em></h2>
+      <p>Clique sur ton pull. Une petite question de maths, et il est à toi.</p>
+    </div>
+    <div class="cards">
+      <article class="card p233" data-promo="233">
+        <div class="card-bg" aria-hidden="true"></div>
+        <div class="anchor card-media" id="aCard233" aria-hidden="true"><div class="flat"></div></div>
+        <div class="card-floor" aria-hidden="true"></div>
+        <div class="card-info">
+          <p class="card-k">Première année</p>
+          <p class="card-num">233</p>
+          <div class="card-row">
+            <p class="card-meta"><b>40 €</b>XS → XXL · classe brodée · surnom au dos</p>
+            <button class="cta" type="button" data-reserve="233">Réserver le 233
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="card p232" data-promo="232">
+        <div class="card-bg" aria-hidden="true"></div>
+        <div class="anchor card-media" id="aCard232" aria-hidden="true"><div class="flat"></div></div>
+        <div class="card-floor" aria-hidden="true"></div>
+        <div class="card-info">
+          <p class="card-k">Deuxième année</p>
+          <p class="card-num">232</p>
+          <div class="card-row">
+            <p class="card-meta"><b>40 €</b>XS → XXL · classe brodée · surnom au dos</p>
+            <button class="cta" type="button" data-reserve="232">Réserver le 232
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- RÉSERVER / CONTACT -->
+  <section class="howto" id="reserver">
+    <!-- Pendule -->
+    <svg class="sk" data-sk style="right:4%;top:6%;width:min(20vw,260px)" viewBox="0 0 260 310" aria-hidden="true">
+      <g filter="url(#rough)">
+        <path class="ln" d="M50 30 L210 30"/>
+        <path class="ln2" d="M62 30 L52 18 M82 30 L72 18 M102 30 L92 18 M122 30 L112 18 M142 30 L132 18 M162 30 L152 18 M182 30 L172 18 M202 30 L192 18"/>
+        <path class="ln" d="M130 30 L188 226"/><path class="ln" d="M190 224 a17 17 0 1 1 0 34 a17 17 0 1 1 0 -34"/>
+        <path class="dash" d="M130 30 L130 270 M64 236 Q130 290 196 236"/><path class="ln2" d="M130 86 Q140 88 147 84"/>
+      </g>
+      <text x="140" y="112">θ</text><text x="168" y="140">ℓ</text><text x="216" y="248">m</text><text x="14" y="300">θ̈ + (g/ℓ) sin θ = 0</text>
+    </svg>
+    <!-- Cercle trigo -->
+    <svg class="sk w" data-sk style="left:3%;bottom:6%;width:min(15vw,220px)" viewBox="0 0 300 300" aria-hidden="true">
+      <g filter="url(#rough)">
+        <path class="ln" d="M20 150 L280 150 M270 144 L280 150 L270 156 M150 280 L150 20 M144 30 L150 20 L156 30"/>
+        <path class="ln" d="M250 150 A100 100 0 1 1 50 150 A100 100 0 1 1 250 150"/><path class="ln" d="M150 150 L226.6 85.7"/>
+        <path class="dash" d="M226.6 85.7 L226.6 150 M226.6 85.7 L150 85.7 M150 150 L79.3 79.3 M150 150 L63.4 100"/>
+        <path class="ln2" d="M182 150 A32 32 0 0 0 174.5 129.4"/><path class="ln2" d="M226.6 146 L226.6 154 M146 85.7 L154 85.7"/>
+      </g>
+      <text x="188" y="142">θ</text><text x="200" y="174">cos θ</text><text x="96" y="80">sin θ</text><text x="254" y="172">1</text><text x="156" y="42">π/2</text><text x="24" y="142">π</text><text x="40" y="74">3π/4</text>
+    </svg>
+    <!-- Plan incliné -->
+    <svg class="sk w" data-sk style="right:5%;bottom:5%;width:min(18vw,250px)" viewBox="0 0 340 220" aria-hidden="true">
+      <g filter="url(#rough)">
+        <path class="ln" d="M20 200 L320 200 L320 60 Z"/><path class="ln" d="M150 139.3 L195.3 118.2 L180.1 85.6 L134.8 106.7 Z"/>
+        <path class="ln" d="M165 112 L165 176 M159 166 L165 176 L171 166"/><path class="ln" d="M165 112 L141.7 62.2 M139 74 L141.7 62.2 L150 70"/>
+        <path class="ln2" d="M72 200 A52 52 0 0 0 67 178"/>
+      </g>
+      <text x="172" y="182">P</text><text x="124" y="62">R</text><text x="80" y="194">α</text>
+    </svg>
+    <div class="wrap howto-grid">
+      <div>
+        <h2 class="rise" data-rise>Réserve ton pull en <em>un message.</em></h2>
+        <p class="intro-p">Pas de site de paiement : un mail suffit. On te recontacte pour confirmer.</p>
+        <button class="cta" type="button" data-reserve>Réserver mon pull · 40 €
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div>
+        <ol class="steps">
+          <li><div><h3>Choisis ta promo, ta classe et ta taille.</h3><p>232 ou 233, PTSI, PCSI, PSI, PSI*, PT ou PT*, de XS à XXL. Ta classe est brodée sur le cœur, et tu peux ajouter ton surnom au dos.</p></div></li>
+          <li><div><h3>Réponds à une question de maths.</h3><p>Une bonne réponse et le formulaire s'ouvre. Rien de méchant, promis.</p></div></li>
+          <li><div><h3>Envoie le mail.</h3><p>Le message est déjà écrit : ta promo, ta classe, ta taille, ton surnom, et ton Insta ou ton numéro.</p></div></li>
+          <li><div><h3>Attends la confirmation.</h3><p>On te répond pour valider la commande et le paiement.</p></div></li>
+        </ol>
+        <div class="contacts">
+          <a class="contact" href="mailto:alexismasse5@gmail.com?subject=R%C3%A9servation%20pull%20pr%C3%A9pa"><span>Mail</span><strong>alexismasse5@gmail.com</strong></a>
+          <a class="contact" href="https://www.instagram.com/alexismasse5/" target="_blank" rel="noopener"><span>Insta</span><strong>@alexismasse5</strong></a>
+        </div>
+        <p class="insta-note">Ajoute-moi sur Insta pour toute question et pour suivre l'avancement des pulls.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Lycée Baggio · Prépa</span>
+    <span>Classe brodée en gothique sur le cœur · surnom au dos</span>
+  </div>
+</footer>
+
+<!-- La question de maths, avant la réservation -->
+<dialog id="gate" aria-labelledby="gateTitle" data-lenis-prevent>
+  <div class="dlg-head">
+    <p>Avant de réserver</p>
+    <h2 id="gateTitle">Une question de <em>maths.</em></h2>
+    <button class="x" type="button" id="gateClose" aria-label="Fermer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <form class="gate-body" id="gateForm" novalidate>
+    <p class="gate-tag" id="gateTag">Analyse</p>
+    <div class="gate-q" id="gateQ"></div>
+    <div>
+      <label class="lbl" for="gateIn">Ta réponse <span class="opt">(un nombre)</span></label>
+      <div class="gate-row"><input id="gateIn" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="Ex : 12"><button type="submit">Valider</button></div>
+    </div>
+    <p class="gate-msg" id="gateMsg" role="status" aria-live="polite"></p>
+    <div class="gate-foot"><button type="button" class="gate-skip" id="gateSkip">Autre question</button><span class="gate-score" id="gateScore"></span></div>
+  </form>
+</dialog>
+
+<!-- Réservation -->
+<dialog id="dlg" aria-labelledby="dlgTitle" data-lenis-prevent>
+  <div class="dlg-head">
+    <p>Réservation · 40 €</p>
+    <h2 id="dlgTitle">Promo <b>233</b></h2>
+    <button class="x" type="button" id="dlgClose" aria-label="Fermer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dlg-prev" aria-label="Aperçu de ton pull"><div id="dlgPrev"></div><p><span>Devant</span><span>Dos</span></p></div>
+  <form class="res" id="resForm" novalidate>
+    <fieldset>
+      <legend>Ta classe</legend>
+      <div class="sizes" id="classes"></div>
+      <p class="err" id="errCls"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Ta taille</legend>
+      <div class="sizes" id="sizes"></div>
+      <p class="err" id="errSize"></p>
+    </fieldset>
+    <div class="field">
+      <label class="lbl" for="fNick">Surnom au dos <span class="opt">(facultatif)</span></label>
+      <input id="fNick" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Ex : Le Boss">
+      <small><span id="nickCount">0</span>/20 caractères · il s'écrit en direct sur le dos.</small>
+    </div>
+    <div class="field">
+      <label class="lbl" for="fName">Prénom et nom</label>
+      <input id="fName" autocomplete="name" required>
+      <p class="err" id="errName"></p>
+    </div>
+    <div class="field">
+      <label class="lbl" for="fContact">Ton Insta ou ton numéro</label>
+      <input id="fContact" placeholder="@ton.insta ou 06 …" required>
+      <small>Pour qu'on puisse te recontacter.</small>
+      <p class="err" id="errContact"></p>
+    </div>
+    <div class="send">
+      <button type="submit" class="mail" value="mail">Envoyer par mail</button>
+    </div>
+    <p class="direct">Le bouton ouvre ton appli mail avec le message déjà écrit. Sinon, écris directement à
+      <a href="mailto:alexismasse5@gmail.com">alexismasse5@gmail.com</a>. Une question ? Ajoute-moi sur Insta :
+      <a href="https://www.instagram.com/alexismasse5/" target="_blank" rel="noopener">@alexismasse5</a>.</p>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="site/art.js"></script>
+<script src="site/gate.js"></script>
+<script src="site/main.js"></script>
+<script src="site/hoodie3d.js"></script>
+</body>
+</html>
